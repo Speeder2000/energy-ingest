@@ -9,4 +9,11 @@ ignore = [
     # `cargo tree -i libsqlite3-sys --target all -e all` shows it is not
     # compiled into any target. Remove this entry once sqlx allows >=0.39.
     "RUSTSEC-2026-0459",
+    # RUSTSEC-2026-0543 / RUSTSEC-2026-0555: chrono and chrono-tz are flagged
+    # unmaintained (informational, no vulnerability, no patched version).
+    # chrono is used by energy-api, energy-store and gb, and through sqlx's
+    # `chrono` feature. Replacing it (jiff or time) is a separate migration;
+    # remove these entries once that is done.
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0555",
 ]
